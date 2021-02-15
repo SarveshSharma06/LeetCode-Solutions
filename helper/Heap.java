@@ -1,4 +1,4 @@
-package leetcode.helper;
+package helper;
 
 /**
  * @author sarvo on 10/23/15.

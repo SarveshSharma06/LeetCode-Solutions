@@ -1,4 +1,4 @@
-package leetcode.helper;
+package helper;
 
 import java.util.LinkedList;
 
