@@ -9,8 +9,6 @@ import helper.ListNode;
  */
 public class IntersectionOfTwoLinkedLists {
 
-
-
     public static ListNode getIntersectionNode(ListNode headA, ListNode headB) {
             if (headA == null || headB == null) {
                 return null;
