@@ -22,14 +22,15 @@ import helper.TreeNode;
 public class DiameterOfBinaryTree {
 
     public int diameterOfBinaryTree(TreeNode root) {
-
         if (root == null) {
             return 0;
         }
 
-        int diameter = 1 + height(root.right) + height(root.left);
+        int leftHt = height(root.left);
+        int rightHt = height(root.right);
+        int diamter = leftHt + rightHt;
 
-        return Math.max(diameter, Math.max(diameterOfBinaryTree(root.left), diameterOfBinaryTree(root.right)));
+        return Math.max(diamter, Math.max(diameterOfBinaryTree(root.left), diameterOfBinaryTree(root.right)));
     }
 
     private int height(TreeNode node) {
@@ -37,10 +38,7 @@ public class DiameterOfBinaryTree {
             return 0;
         }
 
-        int leftHt = height(node.left) + 1;
-        int rightHt = height(node.right) + 1;
-
-        return Math.max(leftHt, rightHt);
+        return Math.max(height(node.left), height(node.right)) + 1;
     }
 
     int maxDiameter;

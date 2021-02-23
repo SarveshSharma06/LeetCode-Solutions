@@ -7,19 +7,19 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * @author sarvo on 2/20/21.
- *
+ * <p>
  * A path in a binary tree is a sequence of nodes where each pair of adjacent nodes in the sequence has an edge connecting them.
  * A node can only appear in the sequence at most once. Note that the path does not need to pass through the root.
- *
+ * <p>
  * The path sum of a path is the sum of the node's values in the path.
- *
+ * <p>
  * Given the root of a binary tree, return the maximum path sum of any path.
  */
 public class BinaryTreeMaximumPathSum {
 
     public static void main(String[] args) {
-        int[] inOrder = {4, 2, 5, 1, 6, 7, 3, 8};
-        int[] preOrder = {1, 2, 4, 5, 3, 7, 6, 8};
+        int[] inOrder = {-1, 2};
+        int[] preOrder = {2, -1};
 
         TreeNode treeNode = ConstructBinaryTree.buildTree(preOrder, inOrder);
         System.out.println(maxPathSum(treeNode));
@@ -39,9 +39,9 @@ public class BinaryTreeMaximumPathSum {
         }
 
         // find the maximum sum node-to-leaf path starting from the left child
-        int leftSum = calculateSum(node.left, maxSum);
+        int leftSum = Math.max(calculateSum(node.left, maxSum), 0);
         // find the maximum sum node-to-leaf path starting from the right child
-        int rightSum = calculateSum(node.right, maxSum);
+        int rightSum = Math.max(calculateSum(node.right, maxSum), 0);
 
         // find the maximum sum path "through" the current node
         int currSum = node.val + leftSum + rightSum;
