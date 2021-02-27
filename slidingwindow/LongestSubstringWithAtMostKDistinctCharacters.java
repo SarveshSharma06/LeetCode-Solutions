@@ -33,14 +33,19 @@ public class LongestSubstringWithAtMostKDistinctCharacters {
         }
 
         int maxLen = 1;
+
+        // key: letter, value: right most position
         Map<Character, Integer> rightMostPos = new HashMap<>();
 
         int left = 0, right = 0;
 
         while (right < len) {
             char c = s.charAt(right);
-            rightMostPos.put(c, right++);
+            rightMostPos.put(c, right);
 
+            right++;
+
+            // if Map size exceeds 'k', remove the entry from map with smallest rightMost position.
             if (rightMostPos.size() == k + 1) {
                 int lowestIdx = Collections.min(rightMostPos.values());
                 rightMostPos.remove(s.charAt(lowestIdx));
