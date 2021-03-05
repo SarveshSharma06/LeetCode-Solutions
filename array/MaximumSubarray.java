@@ -17,7 +17,7 @@ public class MaximumSubarray {
         System.out.println(maxSubArray(nums));
     }
 
-    public static int maxSubArray(int[] nums) {
+    public static int maxSubArrayDP(int[] nums) {
         if (nums.length == 1) {
             return nums[0];
         }
@@ -29,6 +29,23 @@ public class MaximumSubarray {
         for (int i = 0; i < nums.length; i++) {
             dp[i + 1] = Math.max(nums[i], dp[i] + nums[i]);
             maxSum = Math.max(maxSum, dp[i + 1]);
+        }
+
+        return maxSum;
+    }
+
+    public static int maxSubArray(int[] nums) {
+        int len = nums.length;
+        if (len == 1) {
+            return nums[0];
+        }
+
+        int maxSum = nums[0];
+
+        int currSum = nums[0];
+        for (int i = 1; i < len; i++) {
+            currSum = Math.max(nums[i], currSum + nums[i]);
+            maxSum = Math.max(maxSum, currSum);
         }
 
         return maxSum;
