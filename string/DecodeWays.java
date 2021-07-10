@@ -8,17 +8,13 @@ import java.util.Map;
  */
 public class DecodeWays {
 
-    static Map<Integer, Integer> memo = new HashMap<>();
+    Map<Integer, Integer> memo = new HashMap<>();
 
-    public static void main(String[] args) {
-        System.out.println(numDecodings("226"));
-    }
-
-    public static int numDecodings(String s) {
+    public int numDecodings(String s) {
         return recursiveWithMemo(0, s);
     }
 
-    private static int recursiveWithMemo(int index, String str) {
+    private int recursiveWithMemo(int index, String str) {
         // Have we already seen this substring?
         if (memo.containsKey(index)) {
             return memo.get(index);

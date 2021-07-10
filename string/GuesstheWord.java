@@ -14,9 +14,11 @@ public class GuesstheWord {
 
     int getCountMatch(String word1, String word2) {
         int count = 0;
-        for (int i = 0; i < word1.length(); i++)
-            if (word1.charAt(i) == word2.charAt(i))
+        for (int i = 0; i < word1.length(); i++) {
+            if (word1.charAt(i) == word2.charAt(i)) {
                 count++;
+            }
+        }
 
         return count;
     }
@@ -25,24 +27,23 @@ public class GuesstheWord {
         HashSet<String> tobedeleted = new HashSet<>();
 
         String guessedWord = wordList.iterator().next();
-        for (String word : wordList)
-            if (getCountMatch(word, guessedWord) != count)
+        for (String word : wordList) {
+            if (getCountMatch(word, guessedWord) != count) {
                 tobedeleted.add(word);
+            }
+        }
 
-
-        for (String word : tobedeleted)
+        for (String word : tobedeleted) {
             wordList.remove(new String(word));
-
-
-        System.out.println(wordList.size());
-
+        }
     }
 
     public void findSecretWord(String[] wordlist, Master master) {
 
-        HashSet<String> myWordList = new HashSet();
-        for (String word : wordlist)
+        HashSet<String> myWordList = new HashSet<>();
+        for (String word : wordlist) {
             myWordList.add(word);
+        }
 
         int guess = 0;
         // make 10 guesses

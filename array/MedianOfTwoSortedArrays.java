@@ -15,10 +15,10 @@ public class MedianOfTwoSortedArrays {
         int len1 = input1.length;
         int len2 = input2.length;
 
-        int low = 0;
-        int high = len1;
-        while (low <= high) {
-            int partitionX = (low + high) / 2; // partition point of 1st array
+        int left = 0;
+        int right = len1;
+        while (left <= right) {
+            int partitionX = (left + right) / 2; // partition point of 1st array
             int partitionY = (len1 + len2 + 1) / 2 - partitionX; // partition point of 2nd array
 
             //if partitionX is 0 it means nothing is there on left side. Use -INF for maxLeftX
@@ -39,9 +39,9 @@ public class MedianOfTwoSortedArrays {
                     return (double) Math.max(maxLeftX, maxLeftY);
                 }
             } else if (maxLeftX > minRightY) { //we are too far on right side for partitionX. Go on left side.
-                high = partitionX - 1;
+                right = partitionX - 1;
             } else { //we are too far on left side for partitionX. Go on right side.
-                low = partitionX + 1;
+                left = partitionX + 1;
             }
         }
 

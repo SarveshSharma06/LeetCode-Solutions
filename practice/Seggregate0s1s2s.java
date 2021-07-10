@@ -19,9 +19,10 @@ public class Seggregate0s1s2s {
                     mid++;
                     break;
                 }
-                case 1:
+                case 1: {
                     mid++;
                     break;
+                }
                 case 2: {
                     temp = a[mid];
                     a[mid] = a[hi];

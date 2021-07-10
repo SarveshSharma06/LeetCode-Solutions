@@ -41,10 +41,11 @@ public class KClosestPointsToOrigin {
         }
 
         // max heap
-        PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> (b[0] * b[0] + b[1] * b[1]) - (a[0] * a[0] - a[1] * a[1]));
+        PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> (b[0] * b[0] + b[1] * b[1]) - (a[0] * a[0] + a[1] * a[1]));
 
         for (int[] p : points) {
             pq.offer(p);
+
             while (pq.size() > K) {
                 pq.poll();
             }
@@ -52,8 +53,9 @@ public class KClosestPointsToOrigin {
 
         int[][] res = new int[K][2];
         for (int i = 0; i < K; i++) {
-            res[i] = pq.poll();
+            res[i] =  pq.poll();
         }
+
         return res;
     }
 }

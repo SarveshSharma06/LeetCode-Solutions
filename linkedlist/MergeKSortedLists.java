@@ -86,7 +86,7 @@ public class MergeKSortedLists {
     }
 
     public static ListNode mergeKListsPQ(ListNode[] lists) {
-        PriorityQueue<Integer> pq = new PriorityQueue();
+        PriorityQueue<Integer> pq = new PriorityQueue<>();
 
         for (ListNode list : lists) {
             while (list != null) {

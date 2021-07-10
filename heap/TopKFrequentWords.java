@@ -14,6 +14,7 @@ public class TopKFrequentWords {
             map.put(s, map.getOrDefault(s, 0) + 1);
         }
 
+        // min heap
         PriorityQueue<String> pq = new PriorityQueue<>((s1, s2) -> map.get(s1).equals(map.get(s2)) ? s2.compareTo(s1) : map.get(s1) - map.get(s2));
 
         for (String s : map.keySet()) {
